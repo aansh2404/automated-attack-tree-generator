@@ -1,0 +1,9 @@
+# Downloaded third-party tools
+tools/*
+!tools/localhost-only.js
+# Scan output: contains local paths and session cookies
+reports/
+*.log
+tree.html
+__pycache__/
+*.pyc

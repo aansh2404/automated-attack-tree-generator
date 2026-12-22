@@ -1,0 +1,2 @@
+{"template-id": "sqli-check", "matched-at": "http://testapp.local/product?id=2", "info": {"name": "SQL injection", "severity": "critical", "classification": {"cwe-id": ["cwe-89"]}}}
+{"template-id": "phpinfo-files", "matched-at": "http://testapp.local/phpinfo.php", "info": {"name": "PHPinfo page", "severity": "low", "classification": {"cwe-id": ["cwe-200"]}}}

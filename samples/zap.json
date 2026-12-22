@@ -1,0 +1,8 @@
+{"site": [{"@name": "http://testapp.local", "alerts": [
+  {"name": "Cross Site Scripting (Reflected)", "riskcode": "3", "cweid": "79",
+   "instances": [{"uri": "http://testapp.local/search?q=test"}]},
+  {"name": "SQL Injection", "riskcode": "3", "cweid": "89",
+   "instances": [{"uri": "http://testapp.local/product?id=1"}]},
+  {"name": "Cookie No HttpOnly Flag", "riskcode": "1", "cweid": "1004",
+   "instances": [{"uri": "http://testapp.local/login"}]}
+]}]}

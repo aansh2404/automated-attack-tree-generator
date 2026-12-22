@@ -1,0 +1,4 @@
+{"host": "testapp.local", "port": "80", "vulnerabilities": [
+  {"id": "1", "method": "GET", "url": "/search", "msg": "Parameter is vulnerable to XSS"},
+  {"id": "2", "method": "GET", "url": "/files/", "msg": "Directory indexing found"}
+]}
