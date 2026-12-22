@@ -9,14 +9,14 @@ from .render import render
 def main():
     parser = argparse.ArgumentParser(prog="attacktree", description="Build attack trees from scan reports.")
     for name in PARSERS:
-        parser.add_argument(f"--{name}", type=Path, help=f"{name} report file")
+        parser.add_argument(f"--{name}", type=Path, action="append", default=[],
+                            help=f"{name} report file (may be repeated)")
     parser.add_argument("-o", "--out", type=Path, default=Path("attack_tree.html"))
     args = parser.parse_args()
 
     raw = []
     for name, parse in PARSERS.items():
-        path = getattr(args, name)
-        if path:
+        for path in getattr(args, name):
             raw.extend(parse(path.read_text(encoding="utf-8-sig")))
     if not any(getattr(args, name) for name in PARSERS):
         parser.error("give at least one report")

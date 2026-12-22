@@ -40,6 +40,10 @@ def _cves(*texts):
     return {c.upper() for t in texts for c in CVE_RE.findall(str(t or ""))}
 
 
+def _absolute(url):
+    return url if "://" in url else f"http://{url}"
+
+
 def parse_zap(text):
     for site in json.loads(text).get("site", []):
         for alert in site.get("alerts", []):
@@ -68,7 +72,7 @@ def parse_nikto(text):
                 continue
             yield Finding(
                 title=item.get("msg", "Unnamed item"),
-                url=urljoin(f"{scheme}://{netloc}/", item.get("url", "/")),
+                url=urljoin(f"{scheme}://{netloc}/", "/" + urlsplit(item.get("url", "/")).path.lstrip("/")),
                 severity=None,
                 cwe=None,
                 cves=_cves(item.get("msg"), item.get("references")),
@@ -87,7 +91,7 @@ def parse_nuclei(text):
         severity = str(info.get("severity", "")).lower()
         yield Finding(
             title=info.get("name") or row.get("template-id", "Unnamed template"),
-            url=row.get("matched-at") or row.get("host", ""),
+            url=_absolute(row.get("matched-at") or row.get("host", "")),
             severity=severity if severity in SEVERITIES else None,
             cwe=_cwe(cls.get("cwe-id")),
             cves=_cves(cls.get("cve-id"), row.get("template-id")),

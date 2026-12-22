@@ -104,7 +104,7 @@ def prioritize(findings):
     """One row per weakness and host: worst severity first, then attack chains it takes part in."""
     groups = {}
     for f in findings:
-        groups.setdefault((f.host, f.cwe), []).append(f)
+        groups.setdefault((f.host, f.cwe or f.title), []).append(f)
     present = {}
     for host, cwe in groups:
         present.setdefault(host, set()).add(cwe)

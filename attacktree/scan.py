@@ -80,7 +80,7 @@ def nuclei(url, out, cookie):
     run("nuclei", command)
 
 
-def zap(url, out, cookie, seeds=()):
+def zap(url, out, cookie, seeds=(), focused=False):
     home = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "ZAP" / "Zed Attack Proxy"
     java = find((home.parents[1] / "Eclipse Adoptium", "*/bin/java.exe"))
     jar = find((home, "zap-*.jar"))
@@ -99,6 +99,8 @@ def zap(url, out, cookie, seeds=()):
         {"type": "report", "parameters": {"template": "traditional-json", "reportDir": str(out.parent),
                                           "reportFile": out.name}},
     ]
+    if focused:
+        jobs = [job for job in jobs if job["type"] != "spider"]
     plan = out.parent / "zap-plan.yaml"  # JSON is valid YAML
     plan.write_text(json.dumps({"env": {"contexts": [
         {"name": "target", "urls": [url], "includePaths": [re.escape(url) + ".*"],
@@ -131,6 +133,7 @@ def main():
     parser.add_argument("--name", required=True, help="folder name under reports/")
     parser.add_argument("--dvwa", action="store_true", help="log in to DVWA first")
     parser.add_argument("--only", choices=SCANNERS, action="append", help="run just these scanners")
+    parser.add_argument("--page", action="append", help="ZAP tests only these pages, e.g. /item?id=1")
     parser.add_argument("--i-have-permission", action="store_true", help="allow a target that is not local")
     args = parser.parse_args()
 
@@ -145,13 +148,18 @@ def main():
     for name in args.only or SCANNERS:
         scanner, filename = SCANNERS[name]
         extra = (DVWA_SEEDS,) if args.dvwa and name == "zap" else ()
-        scanner(url, folder / filename, cookie, *extra)
+        if name == "zap" and args.page:
+            scanner(url, folder / "zap-focused.json", cookie, args.page, True)
+        else:
+            scanner(url, folder / filename, cookie, *extra)
 
     build = [sys.executable, "-B", "-m", "attacktree", "-o", folder / "tree.html"]
     for name, (_, filename) in SCANNERS.items():
         report = folder / filename
         if report.exists() and report.stat().st_size:
             build += [f"--{name}", report]
+    if (folder / "zap-focused.json").exists():
+        build += ["--zap", folder / "zap-focused.json"]
     subprocess.run([str(c) for c in build], cwd=ROOT, check=True)
 
 
