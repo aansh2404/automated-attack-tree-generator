@@ -1,0 +1,284 @@
+{
+  "weaknesses": {
+    "89": {
+      "name": "SQL injection",
+      "objective": "Read or modify data",
+      "severity": "high",
+      "keywords": [
+        "sql injection"
+      ],
+      "fix": "Use parameterised queries and validate input."
+    },
+    "22": {
+      "name": "Path traversal",
+      "objective": "Read or modify data",
+      "severity": "high",
+      "keywords": [
+        "path traversal",
+        "directory traversal"
+      ],
+      "fix": "Resolve paths on the server and allow only files inside the intended folder."
+    },
+    "639": {
+      "name": "Insecure direct object reference (IDOR)",
+      "objective": "Gain unauthorised access",
+      "severity": "high",
+      "keywords": [
+        "idor",
+        "insecure direct object"
+      ],
+      "fix": "Check on the server that the user owns every record they request."
+    },
+    "287": {
+      "name": "Broken authentication",
+      "objective": "Gain unauthorised access",
+      "severity": "high",
+      "keywords": [
+        "authentication bypass",
+        "broken authentication"
+      ],
+      "fix": "Use a proven authentication library, rate limit logins and add multi-factor login."
+    },
+    "1392": {
+      "name": "Default credentials",
+      "objective": "Gain unauthorised access",
+      "severity": "high",
+      "keywords": [
+        "default password",
+        "default login"
+      ],
+      "fix": "Change or disable all default accounts."
+    },
+    "78": {
+      "name": "OS command injection",
+      "objective": "Execute code on the server",
+      "severity": "critical",
+      "keywords": [
+        "command injection"
+      ],
+      "fix": "Do not pass user input to a shell."
+    },
+    "94": {
+      "name": "Code injection",
+      "objective": "Execute code on the server",
+      "severity": "critical",
+      "keywords": [
+        "code injection"
+      ],
+      "fix": "Never evaluate user input as code."
+    },
+    "434": {
+      "name": "Unrestricted file upload",
+      "objective": "Execute code on the server",
+      "severity": "high",
+      "keywords": [
+        "file upload"
+      ],
+      "fix": "Check file type and size, and store uploads outside the web root."
+    },
+    "79": {
+      "name": "Cross-site scripting",
+      "objective": "Attack other users",
+      "severity": "medium",
+      "keywords": [
+        "cross site scripting",
+        "cross-site scripting",
+        "xss"
+      ],
+      "fix": "Encode output for its context and set a Content Security Policy."
+    },
+    "352": {
+      "name": "Cross-site request forgery",
+      "objective": "Attack other users",
+      "severity": "medium",
+      "keywords": [
+        "csrf",
+        "cross-site request forgery"
+      ],
+      "fix": "Require anti-CSRF tokens and set SameSite cookies."
+    },
+    "1021": {
+      "name": "Clickjacking",
+      "objective": "Attack other users",
+      "severity": "low",
+      "keywords": [
+        "x-frame-options",
+        "clickjacking"
+      ],
+      "fix": "Send a frame-ancestors Content Security Policy."
+    },
+    "1004": {
+      "name": "Cookie readable by scripts",
+      "objective": "Attack other users",
+      "severity": "low",
+      "keywords": [
+        "httponly"
+      ],
+      "fix": "Set the HttpOnly flag on session cookies."
+    },
+    "614": {
+      "name": "Cookie sent without encryption",
+      "objective": "Attack other users",
+      "severity": "low",
+      "keywords": [
+        "secure flag"
+      ],
+      "fix": "Set the Secure flag on cookies and use HTTPS only."
+    },
+    "548": {
+      "name": "Directory listing",
+      "objective": "Gather information",
+      "severity": "low",
+      "keywords": [
+        "directory indexing",
+        "directory listing"
+      ],
+      "fix": "Turn off directory listing."
+    },
+    "200": {
+      "name": "Information disclosure",
+      "objective": "Gather information",
+      "severity": "low",
+      "keywords": [
+        "server leaks",
+        "phpinfo",
+        "information disclosure"
+      ],
+      "fix": "Remove debug pages and version details from responses."
+    },
+    "264": {
+      "name": "Permissive cross-origin access",
+      "objective": "Weaken defences",
+      "severity": "medium",
+      "keywords": [
+        "cross-domain misconfiguration",
+        "access-control-allow-origin"
+      ],
+      "fix": "Allow only trusted origins."
+    },
+    "693": {
+      "name": "Missing protection header",
+      "objective": "Weaken defences",
+      "severity": "low",
+      "keywords": [
+        "x-content-type-options",
+        "content security policy",
+        "security header missing"
+      ],
+      "fix": "Add the missing security headers."
+    },
+    "497": {
+      "name": "System information leak",
+      "objective": "Gather information",
+      "severity": "low",
+      "keywords": [],
+      "fix": "Hide version numbers and internal details in responses."
+    },
+    "550": {
+      "name": "Error messages reveal details",
+      "objective": "Gather information",
+      "severity": "medium",
+      "keywords": [],
+      "fix": "Show generic error pages and log details on the server."
+    },
+    "1295": {
+      "name": "Debug messages exposed",
+      "objective": "Gather information",
+      "severity": "low",
+      "keywords": [],
+      "fix": "Turn off debug output in production."
+    },
+    "598": {
+      "name": "Sensitive data in URL",
+      "objective": "Gather information",
+      "severity": "info",
+      "keywords": [],
+      "fix": "Send sensitive values in the request body."
+    },
+    "615": {
+      "name": "Revealing comments in pages",
+      "objective": "Gather information",
+      "severity": "info",
+      "keywords": [],
+      "fix": "Remove internal comments from released pages."
+    },
+    "1395": {
+      "name": "Component with known vulnerabilities",
+      "objective": "Execute code on the server",
+      "severity": "high",
+      "keywords": [],
+      "fix": "Upgrade the component to a supported version."
+    },
+    "1275": {
+      "name": "Cookie without SameSite",
+      "objective": "Attack other users",
+      "severity": "low",
+      "keywords": [],
+      "fix": "Set SameSite=Lax or Strict on session cookies."
+    },
+    "829": {
+      "name": "Script loaded from another domain",
+      "objective": "Attack other users",
+      "severity": "low",
+      "keywords": [],
+      "fix": "Host scripts yourself or pin them with Subresource Integrity."
+    },
+    "345": {
+      "name": "Missing Subresource Integrity",
+      "objective": "Weaken defences",
+      "severity": "low",
+      "keywords": [],
+      "fix": "Add integrity attributes to external scripts and styles."
+    }
+  },
+  "chains": [
+    {
+      "name": "Hijack a user's session",
+      "needs": [
+        79,
+        1004
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "Forge actions despite CSRF protection",
+      "needs": [
+        79,
+        352
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "Trick a user into submitting a forged action",
+      "needs": [
+        352,
+        1021
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "Log in with leaked details",
+      "needs": [
+        200,
+        1392
+      ],
+      "severity": "critical"
+    },
+    {
+      "name": "Read other users' records",
+      "needs": [
+        200,
+        639
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "Find and download sensitive files",
+      "needs": [
+        22,
+        548
+      ],
+      "severity": "high"
+    }
+  ]
+}
