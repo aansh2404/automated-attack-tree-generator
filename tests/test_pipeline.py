@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from attacktree.core import build_trees, deduplicate, prioritize
+from attacktree.core import build_trees, deduplicate, drop_false_positives, prioritize
 from attacktree.parsers import PARSERS, Finding
 from attacktree.render import render
 
@@ -42,6 +42,11 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(rows[0]["weakness"], "SQL injection")
         cookie = next(r for r in rows if r["weakness"] == "Cookie readable by scripts")
         self.assertEqual(cookie["severity"], "high")  # raised: it completes a high chain
+
+    def test_listed_false_positives_are_removed(self):
+        raw = load()
+        kept = drop_false_positives(raw, [{"title": "SQL", "path": "/product"}])
+        self.assertEqual(len(raw) - len(kept), 2)
 
 
 if __name__ == "__main__":

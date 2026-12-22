@@ -28,6 +28,12 @@ def enrich(f):
 GENERIC_CWES = {200, 693}
 
 
+def drop_false_positives(findings, entries):
+    """Remove findings that were checked by hand and listed as false (title and path prefix)."""
+    return [f for f in findings
+            if not any(e["title"] in f.title and f.path.startswith(e["path"]) for e in entries)]
+
+
 def deduplicate(findings):
     """Same host, path and weakness (CVE or CWE, else title) is one issue."""
     merged = {}

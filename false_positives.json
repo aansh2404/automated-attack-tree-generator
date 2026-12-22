@@ -1,0 +1,4 @@
+[
+  {"title": "Post Nuke", "path": "/user.php", "reason": "Page does not exist (404); DVWA does not run Post Nuke."},
+  {"title": "Application Error Disclosure", "path": "/README", "reason": "Ordinary documentation text, not an application error (checked README.es.md)."}
+]

@@ -160,6 +160,8 @@ def main():
             build += [f"--{name}", report]
     if (folder / "zap-focused.json").exists():
         build += ["--zap", folder / "zap-focused.json"]
+    if (ROOT / "false_positives.json").exists():
+        build += ["--exclude", ROOT / "false_positives.json"]
     subprocess.run([str(c) for c in build], cwd=ROOT, check=True)
 
 
