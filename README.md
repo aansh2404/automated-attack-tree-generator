@@ -54,8 +54,7 @@ Results are written to `reports/<name>/tree.html`.
 - Scanner false positives are carried into the tree, so verify findings before acting on them.
 - CVE IDs are read from the reports; there is no CVE database lookup.
 
-## Checking results and documents
+## Checking results
 
 - `verify_local.py` retests selected findings against the local apps.
 - `false_positives.json` lists findings to leave out, with a reason for each.
-- `docs/make_docs.py` builds the report and slides from the scan results.

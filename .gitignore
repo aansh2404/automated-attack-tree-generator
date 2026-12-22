@@ -9,5 +9,4 @@ __pycache__/
 *.pyc
 
 # Report and slides stay local
-docs/*.docx
-docs/*.pptx
+docs/
