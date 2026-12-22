@@ -58,4 +58,4 @@ Results are written to `reports/<name>/tree.html`.
 
 - `verify_local.py` retests selected findings against the local apps.
 - `false_positives.json` lists findings to leave out, with a reason for each.
-- `docs/` holds the report and slides, built by `docs/make_docs.py`.
+- `docs/make_docs.py` builds the report and slides from the scan results.
