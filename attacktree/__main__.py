@@ -1,0 +1,31 @@
+"""Usage: python -m attacktree --zap z.json --nikto n.json --nuclei u.jsonl -o tree.html"""
+import argparse
+from pathlib import Path
+
+from .core import build_trees, deduplicate, prioritize
+from .parsers import PARSERS
+from .render import render
+
+def main():
+    parser = argparse.ArgumentParser(prog="attacktree", description="Build attack trees from scan reports.")
+    for name in PARSERS:
+        parser.add_argument(f"--{name}", type=Path, help=f"{name} report file")
+    parser.add_argument("-o", "--out", type=Path, default=Path("attack_tree.html"))
+    args = parser.parse_args()
+
+    raw = []
+    for name, parse in PARSERS.items():
+        path = getattr(args, name)
+        if path:
+            raw.extend(parse(path.read_text(encoding="utf-8-sig")))
+    if not any(getattr(args, name) for name in PARSERS):
+        parser.error("give at least one report")
+
+    total = len(raw)
+    findings = deduplicate(raw)
+    args.out.write_text(render(build_trees(findings), prioritize(findings)), encoding="utf-8")
+    print(f"{total} raw findings -> {len(findings)} unique -> {args.out}")
+
+
+if __name__ == "__main__":
+    main()
